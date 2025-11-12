@@ -1,0 +1,491 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ProblemSolvingActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: ProblemSolvingActivity (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ProblemSolvingActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/106)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ProblemSolvingActivity$OnItemClickListener</td>
+  </tr>
+  <tr>
+    <td class="name">ProblemSolvingActivity$Step</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProblemSolvingActivity$StepAdapter</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProblemSolvingActivity$StepViewHolder</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/127)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;import android.content.Intent;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.view.ViewGroup;
+&nbsp;import android.widget.EditText;
+&nbsp;import android.widget.TextView;
+&nbsp;
+&nbsp;import androidx.annotation.NonNull;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;import androidx.constraintlayout.widget.ConstraintLayout;
+&nbsp;import androidx.recyclerview.widget.LinearLayoutManager;
+&nbsp;import androidx.recyclerview.widget.RecyclerView;
+&nbsp;
+&nbsp;import com.android.volley.Request;
+&nbsp;import com.android.volley.toolbox.JsonObjectRequest;
+&nbsp;import com.android.volley.toolbox.StringRequest;
+&nbsp;
+&nbsp;import org.java_websocket.WebSocket;
+&nbsp;import org.java_websocket.client.WebSocketClient;
+&nbsp;import org.java_websocket.handshake.ServerHandshake;
+&nbsp;import org.json.JSONException;
+&nbsp;import org.w3c.dom.Text;
+&nbsp;
+&nbsp;import java.net.URI;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="nc">&nbsp;public class ProblemSolvingActivity extends AppCompatActivity implements WebSocketListener {</b>
+&nbsp;
+&nbsp;    public static ConstraintLayout p2_area;
+&nbsp;    private Bundle extras;
+&nbsp;    private EditText questionWindow;
+&nbsp;    private TextView backButton;
+&nbsp;    private ConstraintLayout questionConfirm;
+&nbsp;    private ConstraintLayout questionCancel;
+&nbsp;    private TextView p1UsernameDisplay;
+&nbsp;    private TextView p2UsernameDisplay;
+&nbsp;    private ConstraintLayout p1AddStepButton;
+&nbsp;    private ConstraintLayout p2AddStepButton;
+&nbsp;    private RecyclerView p1StepsRecyclerView;
+&nbsp;    private RecyclerView p2StepsRecyclerView;
+&nbsp;    private List&lt;Step&gt; p1StepsList;
+&nbsp;    private List&lt;Step&gt; p2StepsList;
+&nbsp;    private StepAdapter p1StepAdapter;
+&nbsp;    private StepAdapter p2StepAdapter;
+&nbsp;    private String userFirstName;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+<b class="nc">&nbsp;        setContentView(R.layout.activity_problem_solving_room);</b>
+&nbsp;
+<b class="nc">&nbsp;        extras = getIntent().getExtras();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            userFirstName = HomeActivity.userInfo.getString(&quot;firstName&quot;);</b>
+<b class="nc">&nbsp;        } catch (JSONException e) { Log.e(&quot;&quot;,&quot;&quot;); }</b>
+&nbsp;
+<b class="nc">&nbsp;        p2_area = findViewById(R.id.b_person_layout);</b>
+<b class="nc">&nbsp;        questionWindow = findViewById(R.id.review_question_text);</b>
+<b class="nc">&nbsp;        backButton = findViewById(R.id.problem_solving_room_back_btn);</b>
+<b class="nc">&nbsp;        questionConfirm = findViewById(R.id.question_confirm);</b>
+<b class="nc">&nbsp;        questionCancel = findViewById(R.id.question_cancel);</b>
+<b class="nc">&nbsp;        p1UsernameDisplay = findViewById(R.id.a_p1_username_display);</b>
+<b class="nc">&nbsp;        p2UsernameDisplay = findViewById(R.id.b_username_display);</b>
+<b class="nc">&nbsp;        p1AddStepButton = findViewById(R.id.a_add_step_button);</b>
+<b class="nc">&nbsp;        p2AddStepButton = findViewById(R.id.b_add_step_button);</b>
+<b class="nc">&nbsp;        p1StepsRecyclerView = findViewById(R.id.a_step_list);</b>
+<b class="nc">&nbsp;        p2StepsRecyclerView = findViewById(R.id.step_list);</b>
+&nbsp;
+<b class="nc">&nbsp;        questionConfirm.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            PSR_WebSocketManager.getInstance().sendMessage(&quot;[P] &quot; + questionWindow.getText()); });</b>
+<b class="nc">&nbsp;        questionCancel.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            questionWindow.setText(&quot;&quot;); });</b>
+&nbsp;
+<b class="nc">&nbsp;        backButton.setOnClickListener(v -&gt; { startActivity(new Intent(ProblemSolvingActivity.this, HomeActivity.class)); });</b>
+&nbsp;
+<b class="nc">&nbsp;        p1StepsList = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;        // android user starts room
+<b class="nc">&nbsp;        if (!extras.getBoolean(&quot;isJoining&quot;)) {</b>
+<b class="nc">&nbsp;            p1StepAdapter = new StepAdapter(p1StepsList, true, position -&gt; {</b>
+<b class="nc">&nbsp;                Step step = p1StepsList.get(position); });</b>
+<b class="nc">&nbsp;            p1StepsRecyclerView.setLayoutManager(new LinearLayoutManager(getApplicationContext()));</b>
+<b class="nc">&nbsp;            p1StepsRecyclerView.setAdapter(p1StepAdapter);</b>
+<b class="nc">&nbsp;            p1UsernameDisplay.setText(userFirstName);</b>
+<b class="nc">&nbsp;            p1StepsList.add(new Step(0, &quot;&quot;));</b>
+<b class="nc">&nbsp;            p1AddStepButton.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;            p1AddStepButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;                int index  = p1StepsList.size() - 1;</b>
+&nbsp;                /* get my specific StepViewHolder &quot;Step&quot; from the recyclerview */
+<b class="nc">&nbsp;                StepViewHolder stepViewHolder = (StepViewHolder) p1StepsRecyclerView.findViewHolderForAdapterPosition(index);</b>
+&nbsp;                /* get the EditText area */
+<b class="nc">&nbsp;                EditText stepEditText = stepViewHolder.itemView.findViewById(R.id.step_edit_text);</b>
+&nbsp;                /* Convert it to a string */
+<b class="nc">&nbsp;                String stepText = stepEditText.getText().toString();</b>
+<b class="nc">&nbsp;                PSR_WebSocketManager.getInstance().sendMessage(&quot;{1} &quot; + stepText);</b>
+&nbsp;            });
+&nbsp;        }
+&nbsp;        // postman user made room, android user joins
+&nbsp;        else {
+<b class="nc">&nbsp;            p1StepAdapter = new StepAdapter(p1StepsList, false, position -&gt; {</b>
+<b class="nc">&nbsp;                Step step = p1StepsList.get(position); });</b>
+<b class="nc">&nbsp;            p1StepsRecyclerView.setLayoutManager(new LinearLayoutManager(getApplicationContext()));</b>
+<b class="nc">&nbsp;            p1StepsRecyclerView.setAdapter(p1StepAdapter);</b>
+<b class="nc">&nbsp;            setOtherUsername(HomeActivity.otherUserID, p1UsernameDisplay);</b>
+&nbsp;
+<b class="nc">&nbsp;            p2_area.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;            p2UsernameDisplay.setText(userFirstName);</b>
+<b class="nc">&nbsp;            p2StepsList = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;            p2StepsList.add(new Step(0, &quot;&quot;));</b>
+<b class="nc">&nbsp;            p2StepAdapter = new StepAdapter(p2StepsList, true, position -&gt; {</b>
+<b class="nc">&nbsp;                Step step = p2StepsList.get(position);</b>
+&nbsp;            });
+<b class="nc">&nbsp;            p2StepsRecyclerView.setLayoutManager(new LinearLayoutManager(getApplicationContext()));</b>
+<b class="nc">&nbsp;            p2StepsRecyclerView.setAdapter(p2StepAdapter);</b>
+<b class="nc">&nbsp;            p2AddStepButton.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;            p2AddStepButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;                int index  = p2StepsList.size() - 1;</b>
+&nbsp;                /* get my specific StepViewHolder &quot;Step&quot; from the recyclerview */
+<b class="nc">&nbsp;                StepViewHolder stepViewHolder = (StepViewHolder) p2StepsRecyclerView.findViewHolderForAdapterPosition(index);</b>
+&nbsp;                /* get the EditText area */
+<b class="nc">&nbsp;                EditText stepEditText = stepViewHolder.itemView.findViewById(R.id.step_edit_text);</b>
+&nbsp;                /* Convert it to a string */
+<b class="nc">&nbsp;                String stepText = stepEditText.getText().toString();</b>
+<b class="nc">&nbsp;                PSR_WebSocketManager.getInstance().sendMessage(&quot;{2} &quot; + stepText);</b>
+&nbsp;            });
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        PSR_WebSocketManager.getInstance().setWebSocketListener(ProblemSolvingActivity.this);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketOpen(ServerHandshake handshakedata) {}</b>
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onWebSocketMessage(String message) {
+<b class="nc">&nbsp;        runOnUiThread(() -&gt; {</b>
+&nbsp;            int joinerID;
+&nbsp;            // problem update
+<b class="nc">&nbsp;            if (message.length() &gt; 6 &amp;&amp; message.substring(3,6).equals(&quot;[P]&quot;)) {</b>
+<b class="nc">&nbsp;                questionWindow.setText(message.substring(7));</b>
+&nbsp;            }
+&nbsp;            /* p1 message */
+<b class="nc">&nbsp;            if (message.length() &gt; 6 &amp;&amp; message.substring(3,6).equals(&quot;{1}&quot;)) {</b>
+&nbsp;                /* p1 is android user */
+<b class="nc">&nbsp;                if (!extras.getBoolean(&quot;isJoining&quot;)) {</b>
+<b class="nc">&nbsp;                    int index  = p1StepsList.size() - 1;</b>
+<b class="nc">&nbsp;                    p1StepsList.add(new Step(index + 1, &quot;&quot;));</b>
+<b class="nc">&nbsp;                    p1StepAdapter.notifyItemInserted(index + 1);</b>
+&nbsp;                }
+&nbsp;                /* p1 is postman user */
+&nbsp;                else {
+<b class="nc">&nbsp;                    int p1index = p1StepsList.size() - 1;</b>
+<b class="nc">&nbsp;                    p1StepsList.add(new Step(p1index, message.substring(7)));</b>
+<b class="nc">&nbsp;                    p1StepAdapter.notifyItemInserted(p1index);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;            /* p2 message */
+<b class="nc">&nbsp;            if (message.length() &gt; 6 &amp;&amp; message.substring(3,6).equals(&quot;{2}&quot;)) {</b>
+&nbsp;                /* p2 is android user */
+<b class="nc">&nbsp;                if (extras.getBoolean(&quot;isJoining&quot;)) {</b>
+<b class="nc">&nbsp;                    int index  = p2StepsList.size() - 1;</b>
+<b class="nc">&nbsp;                    p2StepsList.add(new Step(index + 1, &quot;&quot;));</b>
+<b class="nc">&nbsp;                    p2StepAdapter.notifyItemInserted(index + 1);</b>
+&nbsp;                } // p2 is postman user
+&nbsp;                else {
+<b class="nc">&nbsp;                    int p2index = p2StepsList.size();</b>
+<b class="nc">&nbsp;                    p2StepsList.add(new Step(p2index, message.substring(7)));</b>
+<b class="nc">&nbsp;                    p2StepAdapter.notifyItemInserted(p2index);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;            /* android user joins postman made room */
+<b class="nc">&nbsp;            if (message.length() &gt; 18) {</b>
+<b class="nc">&nbsp;                if (message.substring(0,5).equals(&quot;User:&quot;)) {</b>
+<b class="nc">&nbsp;                    joinerID = Integer.parseInt(message.substring(6,7));</b>
+&nbsp;
+<b class="nc">&nbsp;                    if (joinerID != HomeActivity.userID) {</b>
+<b class="nc">&nbsp;                        p2_area.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;                        setOtherUsername(joinerID, p2UsernameDisplay);</b>
+<b class="nc">&nbsp;                        p2_area.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;                        p2StepsList = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;                        p2StepAdapter = new StepAdapter(p2StepsList, false, position -&gt; {</b>
+<b class="nc">&nbsp;                            Step step = p2StepsList.get(position);</b>
+&nbsp;                        });
+<b class="nc">&nbsp;                        p2StepsRecyclerView.setLayoutManager(new LinearLayoutManager(getApplicationContext()));</b>
+<b class="nc">&nbsp;                        p2StepsRecyclerView.setAdapter(p2StepAdapter);</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;
+<b class="nc">&nbsp;                if (message.substring(2,14).equals(&quot;disconnected&quot;)) {</b>
+<b class="nc">&nbsp;                    if (!message.substring(0,1).equals(String.valueOf(HomeActivity.userID))) {</b>
+<b class="nc">&nbsp;                        Log.i(&quot;disconnection&quot;, String.valueOf(message.charAt(0)));</b>
+<b class="nc">&nbsp;                        p2_area.setVisibility(View.GONE);</b>
+<b class="nc">&nbsp;                        p2StepsList.clear();</b>
+<b class="nc">&nbsp;                        p2StepAdapter = null;</b>
+<b class="nc">&nbsp;                        p2AddStepButton.setVisibility(View.GONE);</b>
+<b class="nc">&nbsp;                        p2StepsRecyclerView = null;</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onWebSocketClose(int code, String reason, boolean remote) {
+<b class="nc">&nbsp;        Log.i(&quot;onWebSocketClose&quot;, reason);</b>
+<b class="nc">&nbsp;        startActivity(new Intent(ProblemSolvingActivity.this, HomeActivity.class));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketError(Exception ex) { Log.i(&quot;onWebSocketError&quot;,ex.toString()); }</b>
+&nbsp;
+&nbsp;    private void setOtherUsername(int id, TextView otherUsernameDisplay) {
+<b class="nc">&nbsp;        JsonObjectRequest jsonObjReq = new JsonObjectRequest (</b>
+&nbsp;                Request.Method.GET,
+&nbsp;                &quot;http://coms-3090-034.class.las.iastate.edu:8080/users/&quot; + id,
+&nbsp;                null,
+&nbsp;                response -&gt; {
+&nbsp;                    try {
+<b class="nc">&nbsp;                        otherUsernameDisplay.setText(response.getString(&quot;firstName&quot;));</b>
+<b class="nc">&nbsp;                    } catch (JSONException e) {  Log.e(&quot;ERROR GETTING OTHER FIRSTNAME&quot;, e.toString()); }</b>
+&nbsp;                },
+&nbsp;                error -&gt; {
+<b class="nc">&nbsp;                    Log.e(&quot;ERROR GETTING USER [EMAIL]&quot;, error.toString());</b>
+&nbsp;                }
+&nbsp;        );
+<b class="nc">&nbsp;        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private class StepAdapter extends RecyclerView.Adapter&lt;StepViewHolder&gt; {
+&nbsp;        private List&lt;Step&gt; stepsList;
+&nbsp;        private boolean isEditable;
+&nbsp;        private OnItemClickListener clickListener;
+&nbsp;
+<b class="nc">&nbsp;        public StepAdapter(List&lt;Step&gt; stepsList, boolean isEditable , OnItemClickListener clickListener) {</b>
+<b class="nc">&nbsp;            this.stepsList = stepsList;</b>
+<b class="nc">&nbsp;            this.clickListener = clickListener;</b>
+<b class="nc">&nbsp;            this.isEditable = isEditable;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @NonNull
+&nbsp;        @Override
+&nbsp;        public StepViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int ViewType) {
+<b class="nc">&nbsp;            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.step_item, parent, false);</b>
+<b class="nc">&nbsp;            return new StepViewHolder(view, clickListener, isEditable);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+&nbsp;        public void onBindViewHolder(@NonNull StepViewHolder holder, int position) {
+<b class="nc">&nbsp;            Step step = stepsList.get(position);</b>
+<b class="nc">&nbsp;            holder.stepString.setText(step.getStepText());</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+<b class="nc">&nbsp;        public int getItemCount() { return stepsList.size(); }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static class StepViewHolder extends RecyclerView.ViewHolder {
+&nbsp;        EditText stepInfo;
+&nbsp;        TextView stepString;
+&nbsp;
+&nbsp;        public StepViewHolder(@NonNull View itemView, OnItemClickListener clickListener, boolean isEditable) {
+<b class="nc">&nbsp;            super(itemView);</b>
+<b class="nc">&nbsp;            stepInfo = itemView.findViewById(R.id.step_edit_text);</b>
+<b class="nc">&nbsp;            stepString = itemView.findViewById(R.id.step_string_text);</b>
+<b class="nc">&nbsp;            if (isEditable) {</b>
+<b class="nc">&nbsp;                stepInfo.setVisibility(View.VISIBLE);</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                stepString.setVisibility(View.VISIBLE);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public interface OnItemClickListener { void onItemClick(int position); }
+&nbsp;
+&nbsp;    private class Step {
+&nbsp;        private int index;
+&nbsp;        private String stepText;
+<b class="nc">&nbsp;        public Step(int index, String stepText) {</b>
+<b class="nc">&nbsp;            this.index = index;</b>
+<b class="nc">&nbsp;            this.stepText = stepText;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        public int getStepIndex() { return index; }</b>
+<b class="nc">&nbsp;        public String getStepText() { return stepText; }</b>
+<b class="nc">&nbsp;        public void setStepText(String newStepText) { this.stepText = newStepText; }</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

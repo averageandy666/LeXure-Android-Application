@@ -1,0 +1,235 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PeersFragment</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: PeersFragment (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PeersFragment</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.view.ViewGroup;
+&nbsp;
+&nbsp;import androidx.fragment.app.Fragment;
+&nbsp;import androidx.recyclerview.widget.LinearLayoutManager;
+&nbsp;import androidx.recyclerview.widget.RecyclerView;
+&nbsp;
+&nbsp;import com.android.volley.Request;
+&nbsp;import com.android.volley.toolbox.JsonArrayRequest;
+&nbsp;import com.android.volley.toolbox.Volley;
+&nbsp;
+&nbsp;import org.json.JSONException;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;public class PeersFragment extends Fragment {
+&nbsp;    private static final String ARG_USER_ID = &quot;user_id&quot;;
+&nbsp;    private FriendAdapter.OnItemClickListener clickListener;
+&nbsp;
+<b class="nc">&nbsp;    public PeersFragment() {</b>
+&nbsp;        // Required empty public constructor
+&nbsp;    }
+&nbsp;
+&nbsp;    public static PeersFragment newInstance(int userId) {
+<b class="nc">&nbsp;        PeersFragment fragment = new PeersFragment();</b>
+<b class="nc">&nbsp;        Bundle args = new Bundle();</b>
+<b class="nc">&nbsp;        args.putInt(ARG_USER_ID, userId);</b>
+<b class="nc">&nbsp;        fragment.setArguments(args);</b>
+<b class="nc">&nbsp;        return fragment;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+&nbsp;                             Bundle savedInstanceState) {
+&nbsp;
+&nbsp;        // Inflate the layout first
+<b class="nc">&nbsp;        View view = inflater.inflate(R.layout.fragment_peers, container, false);</b>
+&nbsp;
+&nbsp;        int userId;
+<b class="nc">&nbsp;        if (getArguments() != null) {</b>
+<b class="nc">&nbsp;            userId = getArguments().getInt(ARG_USER_ID, HomeActivity.userID);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            userId = HomeActivity.userID;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        // Initialize RecyclerView for displaying friends
+<b class="nc">&nbsp;        RecyclerView friendListRecyclerView = view.findViewById(R.id.peers_recyclerview);</b>
+<b class="nc">&nbsp;        friendListRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));</b>
+&nbsp;
+&nbsp;        // Initialize the list of friends and set up the adapter
+<b class="nc">&nbsp;        List&lt;Friend&gt; friendList = new ArrayList&lt;&gt;();</b>
+&nbsp;
+<b class="nc">&nbsp;        FriendAdapter.OnItemClickListener clickListener = position -&gt; {</b>
+<b class="nc">&nbsp;            Friend clickedFriend = friendList.get(position);</b>
+<b class="nc">&nbsp;            onFriendClick(clickedFriend);</b>
+&nbsp;        };
+&nbsp;
+<b class="nc">&nbsp;        FriendAdapter friendAdapter = new FriendAdapter(friendList, clickListener);</b>
+<b class="nc">&nbsp;        friendListRecyclerView.setAdapter(friendAdapter);</b>
+&nbsp;
+&nbsp;        // Fetch friend data
+<b class="nc">&nbsp;        getFriends(friendList, friendAdapter, userId);</b>
+&nbsp;
+<b class="nc">&nbsp;        return view;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to retrieve the list of friends from the server
+&nbsp;     */
+&nbsp;    private void getFriends(List&lt;Friend&gt; friendList, FriendAdapter friendAdapter, int userId) {
+<b class="nc">&nbsp;        String url = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/&quot; + userId;</b>
+&nbsp;
+<b class="nc">&nbsp;        JsonArrayRequest jsonArrReq = new JsonArrayRequest(</b>
+&nbsp;                Request.Method.GET,
+&nbsp;                url,
+&nbsp;                null,
+&nbsp;                response -&gt; {
+<b class="nc">&nbsp;                    friendList.clear();</b>
+<b class="nc">&nbsp;                    for (int i = 0; i &lt; response.length(); i++) {</b>
+&nbsp;                        try {
+<b class="nc">&nbsp;                            JSONObject friendJSON = response.getJSONObject(i);</b>
+<b class="nc">&nbsp;                            String firstName = friendJSON.getString(&quot;firstName&quot;);</b>
+<b class="nc">&nbsp;                            int friendID = friendJSON.getInt(&quot;id&quot;);</b>
+<b class="nc">&nbsp;                            String role = friendJSON.getString(&quot;role&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                            Friend friend = new Friend(friendID, firstName, role);</b>
+<b class="nc">&nbsp;                            friendList.add(friend);</b>
+&nbsp;
+<b class="nc">&nbsp;                        } catch (JSONException e) {</b>
+<b class="nc">&nbsp;                            Log.e(&quot;ERROR WHILE GETTING FRIENDS&quot;, e.toString());</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                    // Notify adapter of changes
+<b class="nc">&nbsp;                    friendAdapter.notifyDataSetChanged();</b>
+&nbsp;                },
+&nbsp;                error -&gt; {
+<b class="nc">&nbsp;                    Log.e(&quot;ERROR GETTING FRIENDS&quot;, error.toString());</b>
+&nbsp;                }
+&nbsp;        );
+&nbsp;
+&nbsp;        // Use getContext() instead of getApplicationContext() in Fragment
+<b class="nc">&nbsp;        Volley.newRequestQueue(requireContext()).add(jsonArrReq);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Handles friend item clicks
+&nbsp;     */
+&nbsp;    private void onFriendClick(Friend friend) {
+<b class="nc">&nbsp;       Log.d(&quot;Friend Clicked&quot;, &quot;Friend ID: &quot; + friend.getID());</b>
+<b class="nc">&nbsp;       JsonRequester.visitOtherUser(friend.getID(), getContext(), getActivity());</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

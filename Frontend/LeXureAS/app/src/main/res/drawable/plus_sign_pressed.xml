@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:viewportWidth="21"
+    android:viewportHeight="21"
+    android:width="36dp"
+    android:height="36dp">
+    <group
+        android:translateX="2"
+        android:translateY="3">
+        <path
+            android:pathData="M8 16c4.4380025 0 8 -3.5262833 8 -7.96428571 0 -4.43800246 -3.5619975 -8.03571429 -8 -8.03571429 -4.43800245 0 -8 3.59771183 -8 8.03571429 0 4.43800241 3.56199755 7.96428571 8 7.96428571z"
+            android:strokeColor="#000000"
+            android:strokeWidth="0.378"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4 8h8"
+            android:strokeColor="#000000"
+            android:strokeWidth="0.378"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8 12.0563492v-8.0563492z"
+            android:strokeColor="#000000"
+            android:strokeWidth="0.378"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <group
+        android:translateX="2"
+        android:translateY="3">
+        <path
+            android:pathData="M8 16c4.4380025 0 8 -3.5262833 8 -7.96428571 0 -4.43800246 -3.5619975 -8.03571429 -8 -8.03571429 -4.43800245 0 -8 3.59771183 -8 8.03571429 0 4.43800241 3.56199755 7.96428571 8 7.96428571z"
+            android:strokeColor="#00B6FF"
+            android:strokeWidth="0.588"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M4 8h8"
+            android:strokeColor="#09E7EB"
+            android:strokeWidth="0.588"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M8 12.0563492v-8.0563492z"
+            android:strokeColor="#00FFD4"
+            android:strokeWidth="0.588"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
+

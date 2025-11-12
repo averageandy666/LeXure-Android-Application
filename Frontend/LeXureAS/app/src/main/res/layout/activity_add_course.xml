@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/dark2"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="50dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="30dp">
+            <android.widget.Button
+                android:id="@+id/back_button"
+                android:layout_width="125dp"
+                android:layout_height="50dp"
+                android:text="Back"
+                android:background="@drawable/custom_button"
+                android:textAllCaps="false"
+                android:layout_marginBottom="10dp">
+            </android.widget.Button>
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Course name"
+            android:textColor="@color/light_blue"
+            android:textSize="20sp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/course_name_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Course Name"
+            android:textColorHint="#8A8A8A"
+            android:textColor="@color/light"
+            android:layout_marginBottom="25dp">
+        </com.google.android.material.textfield.TextInputEditText>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Credit Hours"
+            android:textColor="@color/light_blue"
+            android:textSize="20sp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/credit_hours_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter Credit Hours"
+            android:textColorHint="#8A8A8A"
+            android:textColor="@color/light"
+            android:layout_marginBottom="25dp">
+        </com.google.android.material.textfield.TextInputEditText>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lecture Days"
+            android:textColor="@color/light_blue"
+            android:textSize="20sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:orientation="vertical">
+            <RadioGroup
+                android:id="@+id/daysCheckBoxes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <CheckBox
+                    android:id="@+id/mondayCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:tag="M"
+                    android:text="Monday"
+                    android:textColor="#C5C5C5"></CheckBox>
+
+                <CheckBox
+                    android:id="@+id/tuesdayCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:tag="T"
+                    android:text="Tuesday"
+                    android:textColor="#C5C5C5"></CheckBox>
+
+                <CheckBox
+                    android:id="@+id/wednesdayCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:tag="W"
+                    android:text="Wednesday"
+                    android:textColor="#C5C5C5"></CheckBox>
+
+                <CheckBox
+                    android:id="@+id/thursdayCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:tag="R"
+                    android:text="Thursday"
+                    android:textColor="#C5C5C5"></CheckBox>
+
+                <CheckBox
+                    android:id="@+id/fridayCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="45dp"
+                    android:tag="F"
+                    android:text="Friday"
+                    android:textColor="#C5C5C5"></CheckBox>
+            </RadioGroup>
+        </LinearLayout>
+
+        <android.widget.Button
+            android:id="@+id/confirm_button"
+            android:layout_width="125dp"
+            android:layout_height="50dp"
+            android:text="Confirm"
+            android:background="@drawable/custom_button"
+            android:textAllCaps="false"
+            android:layout_marginBottom="10dp"
+            android:gravity="center">
+        </android.widget.Button>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

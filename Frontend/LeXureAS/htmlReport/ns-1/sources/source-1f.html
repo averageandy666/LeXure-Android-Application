@@ -1,0 +1,549 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ProfileFragment</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: ProfileFragment (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ProfileFragment</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/144)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ProfileFragment$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/146)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;/**
+&nbsp; * File: ProfileFragment.java
+&nbsp; * Author: John Brittain &amp; Cade Collison
+&nbsp; * Date: February 12, 2025
+&nbsp; * Description: Fragment that displays personal user profile information: Username, email, bio, courses, posts, avatar, etc.
+&nbsp; *              Access to settings and profile edit features.
+&nbsp; */
+&nbsp;
+&nbsp;import android.content.Intent;
+&nbsp;import android.graphics.Bitmap;
+&nbsp;import android.graphics.BitmapFactory;
+&nbsp;import android.net.Uri;
+&nbsp;import android.os.Bundle;
+&nbsp;
+&nbsp;import androidx.activity.result.ActivityResultLauncher;
+&nbsp;import androidx.activity.result.contract.ActivityResultContracts;
+&nbsp;import androidx.appcompat.app.AlertDialog;
+&nbsp;import androidx.fragment.app.Fragment;
+&nbsp;import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+&nbsp;import androidx.viewpager2.widget.ViewPager2;
+&nbsp;
+&nbsp;import android.util.Base64;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.view.ViewGroup;
+&nbsp;import android.widget.Button;
+&nbsp;import android.widget.ImageView;
+&nbsp;import android.widget.PopupMenu;
+&nbsp;import android.widget.TextView;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import com.android.volley.Request;
+&nbsp;import com.android.volley.Response;
+&nbsp;import com.android.volley.VolleyError;
+&nbsp;import com.android.volley.toolbox.ImageRequest;
+&nbsp;import com.android.volley.toolbox.JsonObjectRequest;
+&nbsp;import com.android.volley.toolbox.Volley;
+&nbsp;import com.google.android.material.tabs.TabLayout;
+&nbsp;import com.google.android.material.tabs.TabLayoutMediator;
+&nbsp;
+&nbsp;
+&nbsp;import java.io.ByteArrayOutputStream;
+&nbsp;import java.io.IOException;
+&nbsp;import java.io.InputStream;
+&nbsp;
+&nbsp;import org.json.JSONException;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+&nbsp;
+&nbsp;public class ProfileFragment extends Fragment {
+&nbsp;
+&nbsp;    private TextView nameDisplay;
+&nbsp;    private SwipeRefreshLayout swipeRefreshLayout;
+&nbsp;
+&nbsp;    private int userID;
+&nbsp;
+<b class="nc">&nbsp;    private final ActivityResultLauncher&lt;Intent&gt; profilePictureLauncher =</b>
+<b class="nc">&nbsp;            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -&gt; {</b>
+<b class="nc">&nbsp;                if (result.getResultCode() == getActivity().RESULT_OK &amp;&amp; result.getData() != null) {</b>
+<b class="nc">&nbsp;                    Uri selectedProfilePicUri = result.getData().getData();</b>
+<b class="nc">&nbsp;                    String uploadUrl = &quot;http://coms-3090-034.class.las.iastate.edu:8080&quot;+ &quot;/user/pic/&quot; + userID;</b>
+<b class="nc">&nbsp;                    uploadImage(selectedProfilePicUri, uploadUrl);</b>
+&nbsp;                }
+&nbsp;            });
+&nbsp;
+<b class="nc">&nbsp;    private final ActivityResultLauncher&lt;Intent&gt; bannerLauncher =</b>
+<b class="nc">&nbsp;            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -&gt; {</b>
+<b class="nc">&nbsp;                if (result.getResultCode() == getActivity().RESULT_OK &amp;&amp; result.getData() != null) {</b>
+<b class="nc">&nbsp;                    Uri selectedBannerUri = result.getData().getData();</b>
+<b class="nc">&nbsp;                    String uploadUrl = &quot;http://coms-3090-034.class.las.iastate.edu:8080&quot; + &quot;/user/banner/&quot; + userID ;</b>
+<b class="nc">&nbsp;                    uploadImage(selectedBannerUri, uploadUrl);</b>
+&nbsp;                }
+&nbsp;            });
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Default constructor for ProfileFragment.
+&nbsp;     * Required for fragment instantiation.
+&nbsp;     */
+<b class="nc">&nbsp;    public ProfileFragment() {</b>
+&nbsp;        // Required empty public constructor
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Called to create the view for the ProfileFragment. Initializes all views and sets up
+&nbsp;     * necessary listeners.
+&nbsp;     *
+&nbsp;     * @param inflater           The LayoutInflater to inflate the fragment&#39;s view
+&nbsp;     * @param container          The parent view that the fragment&#39;s UI should be attached to
+&nbsp;     * @param savedInstanceState A bundle containing the previous saved instance state, if any
+&nbsp;     * @return The View for the ProfileFragment
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+<b class="nc">&nbsp;        View view = inflater.inflate(R.layout.fragment_profile, container, false);</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageView profileImageView = view.findViewById(R.id.profile_picture);</b>
+<b class="nc">&nbsp;        ImageView bannerImageView = view.findViewById(R.id.profile_banner);</b>
+&nbsp;
+<b class="nc">&nbsp;        loadProfilePic(userID, profileImageView);</b>
+<b class="nc">&nbsp;        loadProfileBanner(userID, bannerImageView);</b>
+&nbsp;
+&nbsp;        // Initialize the views
+<b class="nc">&nbsp;        nameDisplay = view.findViewById(R.id.name_display_text);</b>
+<b class="nc">&nbsp;        Button editUserInfoBtn = view.findViewById(R.id.edit_user_info_btn);</b>
+<b class="nc">&nbsp;        swipeRefreshLayout = view.findViewById(R.id.swipe_refresh_layout);</b>
+<b class="nc">&nbsp;        Button collaborativeRoomStartButton = view.findViewById(R.id.profile_collaborative_room_button);</b>
+<b class="nc">&nbsp;        TabLayout tabLayout = view.findViewById(R.id.profile_tab_layout);</b>
+<b class="nc">&nbsp;        ViewPager2 viewPager = view.findViewById(R.id.profile_view_pager);</b>
+&nbsp;
+&nbsp;        // Set up swipe to refresh functionality
+<b class="nc">&nbsp;        swipeRefreshLayout.setOnRefreshListener(this::loadUserInfo);</b>
+&nbsp;
+&nbsp;        // Set up ViewPager2 with adapter
+<b class="nc">&nbsp;        ProfilePagerAdapter adapter = new ProfilePagerAdapter(this, HomeActivity.userID);</b>
+<b class="nc">&nbsp;        viewPager.setAdapter(adapter);</b>
+&nbsp;
+&nbsp;        // Connect TabLayout and ViewPager2
+<b class="nc">&nbsp;        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -&gt; {</b>
+<b class="nc">&nbsp;            switch (position) {</b>
+&nbsp;                case 0:
+<b class="nc">&nbsp;                    tab.setText(&quot;Posts&quot;);</b>
+&nbsp;                    break;
+&nbsp;                case 1:
+<b class="nc">&nbsp;                    tab.setText(&quot;Peers&quot;);</b>
+&nbsp;                    break;
+&nbsp;                case 2:
+<b class="nc">&nbsp;                    tab.setText(&quot;Courses&quot;);</b>
+&nbsp;                    break;
+&nbsp;             //   case 3:
+&nbsp;             //       tab.setText(&quot;About&quot;);
+&nbsp;             //       break;
+&nbsp;            }
+<b class="nc">&nbsp;        }).attach();</b>
+&nbsp;
+<b class="nc">&nbsp;        collaborativeRoomStartButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            startCollaborativeRoom();</b>
+&nbsp;        });
+&nbsp;
+&nbsp;        // Set up click listener for the edit button
+<b class="nc">&nbsp;        editUserInfoBtn.setOnClickListener(this::showPopupMenu);</b>
+&nbsp;
+&nbsp;        // Load user information
+<b class="nc">&nbsp;        loadUserInfo();</b>
+&nbsp;
+<b class="nc">&nbsp;        return view;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Loads the user information and displays it in the profile.
+&nbsp;     */
+&nbsp;    private void loadUserInfo() {
+<b class="nc">&nbsp;        String firstName = &quot;Unknown&quot;;</b>
+<b class="nc">&nbsp;        String lastName = &quot;User&quot;;</b>
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            if (HomeActivity.userInfo != null) {</b>
+<b class="nc">&nbsp;                String currentEmail = HomeActivity.userInfo.getString(&quot;email&quot;);</b>
+<b class="nc">&nbsp;                userID = HomeActivity.userID;</b>
+<b class="nc">&nbsp;                firstName = HomeActivity.userInfo.optString(&quot;firstName&quot;, &quot;Unknown&quot;);</b>
+<b class="nc">&nbsp;                lastName = HomeActivity.userInfo.optString(&quot;lastName&quot;, &quot;User&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (Exception e) {</b>
+<b class="nc">&nbsp;            Log.e(&quot;ProfileFragment&quot;, &quot;Error retrieving user info&quot;, e);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        nameDisplay.setText(firstName + &quot; &quot; + lastName);</b>
+&nbsp;
+&nbsp;        // Stop the refresh animation
+<b class="nc">&nbsp;        swipeRefreshLayout.setRefreshing(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Displays a PopupMenu that allows the user to choose between editing their profile,
+&nbsp;     * deleting their account, or logging out.
+&nbsp;     *
+&nbsp;     * @param view The view that was clicked to show the PopupMenu
+&nbsp;     */
+&nbsp;    private void showPopupMenu(View view) {
+<b class="nc">&nbsp;        PopupMenu popupMenu = new PopupMenu(getContext(), view);</b>
+<b class="nc">&nbsp;        popupMenu.getMenuInflater().inflate(R.menu.profile_menu, popupMenu.getMenu());</b>
+&nbsp;
+<b class="nc">&nbsp;        popupMenu.setOnMenuItemClickListener(item -&gt; {</b>
+<b class="nc">&nbsp;            if (item.getItemId() == R.id.edit_info) {</b>
+<b class="nc">&nbsp;                editUserInfo();</b>
+<b class="nc">&nbsp;                return true;</b>
+<b class="nc">&nbsp;            } else if (item.getItemId() == R.id.delete_account) {</b>
+&nbsp;                // Show confirmation dialog before deleting account
+&nbsp;
+<b class="nc">&nbsp;                new AlertDialog.Builder(getContext())</b>
+<b class="nc">&nbsp;                        .setTitle(&quot;Delete Account&quot;)</b>
+<b class="nc">&nbsp;                        .setMessage(&quot;Are you sure you want to delete your account? This action cannot be undone.&quot;)</b>
+<b class="nc">&nbsp;                        .setPositiveButton(&quot;Delete&quot;, (dialog, which) -&gt; deleteUserAccount())</b>
+<b class="nc">&nbsp;                        .setNegativeButton(&quot;Cancel&quot;, null)</b>
+<b class="nc">&nbsp;                        .show();</b>
+<b class="nc">&nbsp;                return true;</b>
+<b class="nc">&nbsp;            } else if (item.getItemId() == R.id.logout) {</b>
+<b class="nc">&nbsp;                logoutUser();</b>
+<b class="nc">&nbsp;                return true;</b>
+<b class="nc">&nbsp;            } else if(item.getItemId() == R.id.change_profile_picture){</b>
+<b class="nc">&nbsp;                uploadProfilePicture();</b>
+<b class="nc">&nbsp;                return true;</b>
+<b class="nc">&nbsp;            } else if(item.getItemId() == R.id.change_profile_banner){</b>
+<b class="nc">&nbsp;                uploadProfileBanner();</b>
+<b class="nc">&nbsp;                return true;</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        popupMenu.show();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Redirects the user to the EditActivity to modify their profile information.
+&nbsp;     */
+&nbsp;    private void editUserInfo() {
+<b class="nc">&nbsp;        Intent intent = new Intent(getContext(), EditActivity.class);</b>
+<b class="nc">&nbsp;        startActivity(intent);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Deletes the user account from the server and logs the user out.
+&nbsp;     * Sends a delete request and handles the response.
+&nbsp;     */
+&nbsp;    private void deleteUserAccount() {
+&nbsp;        try {
+<b class="nc">&nbsp;            String userId = HomeActivity.userInfo.getString(&quot;id&quot;);</b>
+<b class="nc">&nbsp;            String userToDeleteURL = HomeActivity.URL + &quot;/users/&quot; + userId;</b>
+<b class="nc">&nbsp;            JsonRequester.deleteReq(new JSONObject(), userToDeleteURL, requireContext());</b>
+<b class="nc">&nbsp;            logoutUser();</b>
+<b class="nc">&nbsp;        } catch (JSONException e) {</b>
+<b class="nc">&nbsp;            Log.e(&quot;ProfileFragment&quot;, &quot;Error deleting user account&quot;, e);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Logs the user out and clears their session data.
+&nbsp;     * Redirects the user to the MainActivity after logging out.
+&nbsp;     */
+&nbsp;    private void logoutUser() {
+&nbsp;        // Clear session data
+<b class="nc">&nbsp;        HomeActivity.userID = -1;</b>
+<b class="nc">&nbsp;        HomeActivity.userInfo = null;  // Clear user info object</b>
+&nbsp;
+<b class="nc">&nbsp;        Intent intent = new Intent(getContext(), MainActivity.class);</b>
+<b class="nc">&nbsp;        startActivity(intent);</b>
+<b class="nc">&nbsp;        requireActivity().finish();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void startCollaborativeRoom() {
+<b class="nc">&nbsp;        String serverUrl = &quot;ws://coms-3090-034.class.las.iastate.edu:8080/chat/&quot; +</b>
+&nbsp;                userID + &quot;/&quot; + userID;
+<b class="nc">&nbsp;        Log.i(&quot;WEBSOCKET URL&quot;, serverUrl);</b>
+<b class="nc">&nbsp;        HomeActivity.webSocketURL = serverUrl;</b>
+&nbsp;
+<b class="nc">&nbsp;        PSR_WebSocketManager.getInstance().connectWebSocket(serverUrl);</b>
+<b class="nc">&nbsp;        PSR_WebSocketManager.getInstance().setWebSocketListener(HomeActivity.getMainWebSocketListener());</b>
+&nbsp;
+<b class="nc">&nbsp;        startActivity(new Intent(getActivity(), ProblemSolvingActivity.class).putExtra(&quot;isJoining&quot;, false));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void uploadProfilePicture() {
+<b class="nc">&nbsp;        Intent intent = new Intent(Intent.ACTION_PICK);</b>
+<b class="nc">&nbsp;        intent.setType(&quot;image/*&quot;);</b>
+<b class="nc">&nbsp;        profilePictureLauncher.launch(intent);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void uploadProfileBanner() {
+<b class="nc">&nbsp;        Intent intent = new Intent(Intent.ACTION_PICK);</b>
+<b class="nc">&nbsp;        intent.setType(&quot;image/*&quot;);</b>
+<b class="nc">&nbsp;        bannerLauncher.launch(intent);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void loadProfilePic(int userId, ImageView profileImageView) {
+<b class="nc">&nbsp;        String imageUrl = HomeActivity.URL + &quot;/user/pic/&quot; + userId;</b>
+&nbsp;
+<b class="nc">&nbsp;        JsonObjectRequest request = new JsonObjectRequest(</b>
+&nbsp;                Request.Method.GET,
+&nbsp;                imageUrl,
+&nbsp;                null,
+&nbsp;                response -&gt; {
+&nbsp;                    try {
+<b class="nc">&nbsp;                        String base64Image = response.getString(&quot;image&quot;);</b>
+<b class="nc">&nbsp;                        byte[] decodedBytes = Base64.decode(base64Image, Base64.DEFAULT);</b>
+<b class="nc">&nbsp;                        Bitmap bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);</b>
+<b class="nc">&nbsp;                        profileImageView.setImageBitmap(bitmap);</b>
+<b class="nc">&nbsp;                    } catch (Exception e) {</b>
+<b class="nc">&nbsp;                        Log.e(&quot;ProfileFragment&quot;, &quot;Error decoding profile pic&quot;, e);</b>
+&nbsp;                    }
+&nbsp;                },
+<b class="nc">&nbsp;                error -&gt; Log.e(&quot;ProfileFragment&quot;, &quot;Failed to load profile pic: &quot; + error.toString())</b>
+&nbsp;        );
+&nbsp;
+<b class="nc">&nbsp;        VolleySingleton.getInstance(requireContext()).addToRequestQueue(request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void loadProfileBanner(int userId, ImageView bannerImageView) {
+<b class="nc">&nbsp;        String imageUrl = HomeActivity.URL + &quot;/user/banner/&quot; + userId;</b>
+&nbsp;
+<b class="nc">&nbsp;        JsonObjectRequest request = new JsonObjectRequest(</b>
+&nbsp;                Request.Method.GET,
+&nbsp;                imageUrl,
+&nbsp;                null,
+&nbsp;                response -&gt; {
+&nbsp;                    try {
+<b class="nc">&nbsp;                        String base64Image = response.getString(&quot;image&quot;);</b>
+<b class="nc">&nbsp;                        byte[] decodedBytes = Base64.decode(base64Image, Base64.DEFAULT);</b>
+<b class="nc">&nbsp;                        Bitmap bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);</b>
+<b class="nc">&nbsp;                        bannerImageView.setImageBitmap(bitmap);</b>
+<b class="nc">&nbsp;                    } catch (Exception e) {</b>
+<b class="nc">&nbsp;                        Log.e(&quot;ProfileFragment&quot;, &quot;Error decoding banner&quot;, e);</b>
+&nbsp;                    }
+&nbsp;                },
+<b class="nc">&nbsp;                error -&gt; Log.e(&quot;ProfileFragment&quot;, &quot;Failed to load banner: &quot; + error.toString())</b>
+&nbsp;        );
+&nbsp;
+<b class="nc">&nbsp;        VolleySingleton.getInstance(requireContext()).addToRequestQueue(request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Converts the given image URI to a byte array.
+&nbsp;     *
+&nbsp;     * This method takes a URI pointing to an image and converts it into a byte array. The conversion
+&nbsp;     * involves opening an InputStream from the content resolver using the provided URI, and then
+&nbsp;     * reading the content into a byte array. This byte array represents the binary data of the image,
+&nbsp;     * which can be used for various purposes such as uploading the image to a server.
+&nbsp;     *
+&nbsp;     * @param imageUri The URI of the image to be converted. This should be a content URI that points
+&nbsp;     *                 to an image resource accessible through the content resolver.
+&nbsp;     * @return A byte array representing the image data, or null if the conversion fails.
+&nbsp;     * @throws IOException If an I/O error occurs while reading from the InputStream.
+&nbsp;     */
+&nbsp;    private byte[] convertImageUriToBytes(Uri imageUri) {
+&nbsp;        try {
+<b class="nc">&nbsp;            InputStream inputStream = requireContext().getContentResolver().openInputStream(imageUri);</b>
+<b class="nc">&nbsp;            ByteArrayOutputStream byteBuffer = new ByteArrayOutputStream();</b>
+&nbsp;
+<b class="nc">&nbsp;            int bufferSize = 1024;</b>
+<b class="nc">&nbsp;            byte[] buffer = new byte[bufferSize];</b>
+&nbsp;
+&nbsp;            int len;
+<b class="nc">&nbsp;            while ((len = inputStream.read(buffer)) != -1) {</b>
+<b class="nc">&nbsp;                byteBuffer.write(buffer, 0, len);</b>
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            return byteBuffer.toByteArray();</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void uploadImage(Uri imageUri, String uploadUrl) {
+<b class="nc">&nbsp;        byte[] imageData = convertImageUriToBytes(imageUri);</b>
+<b class="nc">&nbsp;        if (imageData == null) {</b>
+<b class="nc">&nbsp;            Log.e(&quot;Upload&quot;, &quot;Image conversion failed&quot;);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+&nbsp;        //Right now Im converting the bit array into a base64encoded string so it can be sent over JSON, will hopefully change later to a multi-part request
+<b class="nc">&nbsp;        String base64Image = Base64.encodeToString(imageData, Base64.NO_WRAP);</b>
+&nbsp;
+<b class="nc">&nbsp;        JSONObject jsonBody = new JSONObject();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            jsonBody.put(&quot;data&quot;, base64Image);</b>
+<b class="nc">&nbsp;            Log.d(&quot;Upload&quot;, &quot;JSON: &quot; + jsonBody.toString());</b>
+<b class="nc">&nbsp;        } catch (JSONException e) {</b>
+<b class="nc">&nbsp;            e.printStackTrace();;</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        JsonObjectRequest request = new JsonObjectRequest(</b>
+&nbsp;                Request.Method.POST,
+&nbsp;                uploadUrl,
+&nbsp;                jsonBody,
+&nbsp;                response -&gt; {
+<b class="nc">&nbsp;                    Log.d(&quot;Upload&quot;, &quot;Success: &quot; + response.toString());</b>
+<b class="nc">&nbsp;                    Toast.makeText(getContext(), &quot;Image uploaded&quot;, Toast.LENGTH_SHORT).show();</b>
+&nbsp;                },
+&nbsp;                error -&gt; {
+<b class="nc">&nbsp;                    Log.e(&quot;Upload&quot;, &quot;Error: &quot; + error.toString());</b>
+<b class="nc">&nbsp;                    Toast.makeText(getContext(), &quot;Upload failed&quot;, Toast.LENGTH_SHORT).show();</b>
+&nbsp;                }
+<b class="nc">&nbsp;        ) {</b>
+&nbsp;            @Override
+&nbsp;            public String getBodyContentType() {
+<b class="nc">&nbsp;                return &quot;application/json; charset=utf-8&quot;;</b>
+&nbsp;            }
+&nbsp;        };
+&nbsp;
+<b class="nc">&nbsp;        VolleySingleton.getInstance(requireContext()).addToRequestQueue(request);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

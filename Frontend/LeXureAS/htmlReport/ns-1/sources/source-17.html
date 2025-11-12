@@ -1,0 +1,557 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > OtherProfileActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: OtherProfileActivity (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">OtherProfileActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/140)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">OtherProfileActivity$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">OtherProfileActivity$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">OtherProfileActivity$3</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">OtherProfileActivity$4</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/44)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/148)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;import static com.example.lexurefrontend.R.drawable.is_live_light;
+&nbsp;import static com.example.lexurefrontend.R.drawable.not_live_light;
+&nbsp;
+&nbsp;import android.content.Intent;
+&nbsp;import android.graphics.Bitmap;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.View;
+&nbsp;import android.widget.Button;
+&nbsp;import android.widget.ImageView;
+&nbsp;import android.widget.TextView;
+&nbsp;
+&nbsp;import androidx.annotation.NonNull;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;import androidx.constraintlayout.widget.ConstraintLayout;
+&nbsp;import androidx.fragment.app.Fragment;
+&nbsp;import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+&nbsp;import androidx.viewpager2.widget.ViewPager2;
+&nbsp;
+&nbsp;import com.android.volley.Response;
+&nbsp;import com.android.volley.VolleyError;
+&nbsp;import com.android.volley.toolbox.ImageRequest;
+&nbsp;import com.android.volley.toolbox.JsonArrayRequest;
+&nbsp;import com.google.android.material.tabs.TabLayout;
+&nbsp;import com.google.android.material.tabs.TabLayoutMediator;
+&nbsp;
+&nbsp;import com.android.volley.Request;
+&nbsp;import com.android.volley.toolbox.JsonObjectRequest;
+&nbsp;import org.java_websocket.handshake.ServerHandshake;
+&nbsp;import org.json.JSONArray;
+&nbsp;import org.json.JSONException;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;
+<b class="nc">&nbsp;public class OtherProfileActivity extends AppCompatActivity implements WebSocketListener {</b>
+&nbsp;    public static ArrayList&lt;JSONObject&gt; otherUserReqsSent;
+&nbsp;    private TextView nameDisplay;
+&nbsp;    private TextView aboutSection;
+&nbsp;    private TextView addFriendButton;
+&nbsp;    private TextView removeFriendButton;
+&nbsp;    private TextView requestedFriendButton;
+&nbsp;    private TextView acceptButton;
+&nbsp;    private TextView denyButton;
+&nbsp;    private List&lt;TextView&gt; statusButtonsList;
+&nbsp;    private View isLiveStatus;
+&nbsp;    private View isNotLiveStatus;
+&nbsp;    private Button backButton;
+&nbsp;    private TabLayout tabLayout;
+&nbsp;    private ViewPager2 viewPager;
+&nbsp;
+&nbsp;    private String currentEmail;
+&nbsp;    private int userID;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+<b class="nc">&nbsp;        setContentView(R.layout.activity_other_profile);</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageView profileImageView = findViewById(R.id.profile_picture);</b>
+<b class="nc">&nbsp;        ImageView bannerImageView = findViewById(R.id.profile_banner);</b>
+&nbsp;
+<b class="nc">&nbsp;        loadProfilePic(userID, profileImageView);</b>
+<b class="nc">&nbsp;        loadProfileBanner(userID, bannerImageView);</b>
+&nbsp;
+<b class="nc">&nbsp;        nameDisplay = findViewById(R.id.name_display_text);</b>
+<b class="nc">&nbsp;        tabLayout = findViewById(R.id.profile_tab_layout);</b>
+<b class="nc">&nbsp;        viewPager = findViewById(R.id.profile_view_pager);</b>
+<b class="nc">&nbsp;        backButton = findViewById(R.id.other_profile_backbtn);</b>
+&nbsp;
+<b class="nc">&nbsp;        statusButtonsList = new ArrayList&lt;TextView&gt;();</b>
+<b class="nc">&nbsp;        statusButtonsList.add(addFriendButton = findViewById(R.id.add_friend));</b>
+<b class="nc">&nbsp;        statusButtonsList.add(removeFriendButton = findViewById(R.id.remove_friend));</b>
+<b class="nc">&nbsp;        statusButtonsList.add(requestedFriendButton = findViewById(R.id.requested_friend));</b>
+<b class="nc">&nbsp;        statusButtonsList.add(acceptButton = findViewById(R.id.other_profile_accept_button));</b>
+<b class="nc">&nbsp;        statusButtonsList.add(denyButton = findViewById(R.id.other_profile_deny_button));</b>
+&nbsp;
+<b class="nc">&nbsp;        isLiveStatus = findViewById(R.id.is_live);</b>
+<b class="nc">&nbsp;        isNotLiveStatus = findViewById(R.id.is_not_live);</b>
+&nbsp;
+<b class="nc">&nbsp;        addFriendButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            sendFriendRequest();</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            requestedFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        removeFriendButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            removeFriend();</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            addFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        requestedFriendButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            denyFromOtherUser((int) requestedFriendButton.getTag());</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            addFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        acceptButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            int requestID = (int) acceptButton.getTag();</b>
+<b class="nc">&nbsp;            String action_URL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/accept/&quot; + requestID;</b>
+<b class="nc">&nbsp;            JsonRequester.postReq(null, action_URL, getApplicationContext());</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            removeFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        denyButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            int requestID = (int) denyButton.getTag();</b>
+<b class="nc">&nbsp;            String action_URL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/reject/&quot; + requestID;</b>
+<b class="nc">&nbsp;            JsonRequester.postReq(null, action_URL, getApplicationContext());</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            addFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        isLiveStatus.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            String serverUrl = &quot;ws://coms-3090-034.class.las.iastate.edu:8080/chat/&quot; +</b>
+&nbsp;                    HomeActivity.otherUserID + &quot;/&quot; + HomeActivity.userID;
+<b class="nc">&nbsp;            Log.i(&quot;SERVER URI&quot;,serverUrl);</b>
+<b class="nc">&nbsp;            HomeActivity.webSocketURL = serverUrl;</b>
+&nbsp;
+<b class="nc">&nbsp;            PSR_WebSocketManager.getInstance().connectWebSocket(serverUrl);</b>
+<b class="nc">&nbsp;            PSR_WebSocketManager.getInstance().setWebSocketListener(HomeActivity.getMainWebSocketListener());</b>
+&nbsp;
+<b class="nc">&nbsp;            startActivity(new Intent(OtherProfileActivity.this, ProblemSolvingActivity.class).putExtra(&quot;isJoining&quot;, true));</b>
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        Log.i(&quot;USER ID&quot;, String.valueOf(HomeActivity.otherUserID));</b>
+<b class="nc">&nbsp;        ProfilePagerAdapter adapter = new ProfilePagerAdapter(this, HomeActivity.otherUserID);</b>
+<b class="nc">&nbsp;        viewPager.setAdapter(adapter);</b>
+&nbsp;
+&nbsp;        //Connect TabLayout and ViewPager2
+<b class="nc">&nbsp;        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -&gt;{</b>
+<b class="nc">&nbsp;            switch (position) {</b>
+&nbsp;                case 0:
+<b class="nc">&nbsp;                    tab.setText(&quot;Posts&quot;);</b>
+&nbsp;                    break;
+&nbsp;                case 1:
+<b class="nc">&nbsp;                    tab.setText(&quot;Peers&quot;);</b>
+&nbsp;                    break;
+&nbsp;                case 2:
+<b class="nc">&nbsp;                    tab.setText(&quot;Courses&quot;);</b>
+&nbsp;                    break;
+&nbsp;                //case 3:
+&nbsp;               //     tab.setText(&quot;About&quot;);
+&nbsp;                //    break;
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;        }).attach();</b>
+&nbsp;
+<b class="nc">&nbsp;        loadUserInfo();</b>
+&nbsp;
+<b class="nc">&nbsp;        backButton.setOnClickListener(view -&gt; {</b>
+&nbsp;            //go back to home activity
+<b class="nc">&nbsp;            Intent intent = new Intent(this, HomeActivity.class);</b>
+<b class="nc">&nbsp;            startActivity(intent);</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Loads user information and displays it in the profile.
+&nbsp;     */
+&nbsp;    private void loadUserInfo() {
+<b class="nc">&nbsp;        String firstName = &quot;Unknown&quot;;</b>
+<b class="nc">&nbsp;        String lastName = &quot;User&quot;;</b>
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            if (HomeActivity.otherUserInfo != null) {</b>
+<b class="nc">&nbsp;                currentEmail = HomeActivity.otherUserInfo.getString(&quot;email&quot;);</b>
+<b class="nc">&nbsp;                userID = HomeActivity.otherUserID;</b>
+<b class="nc">&nbsp;                firstName = HomeActivity.otherUserInfo.optString(&quot;firstName&quot;, &quot;Unknown&quot;);</b>
+<b class="nc">&nbsp;                lastName = HomeActivity.otherUserInfo.optString(&quot;lastName&quot;, &quot;User&quot;);</b>
+&nbsp;            }
+<b class="nc">&nbsp;        } catch (Exception e) {</b>
+<b class="nc">&nbsp;            Log.e(&quot;Other Profile Activity&quot;, &quot;Error retrieving user info&quot;, e);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        nameDisplay.setText(firstName + &quot; &quot; + lastName);</b>
+<b class="nc">&nbsp;        updateProfileInfo();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void updateProfileInfo() {
+<b class="nc">&nbsp;        if (isFriend()) {</b>
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; { button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            removeFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            statusButtonsList.forEach(button -&gt; { button.setVisibility(View.GONE); });</b>
+<b class="nc">&nbsp;            addFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        checkSentRequests();</b>
+<b class="nc">&nbsp;        checkPendingRequests();</b>
+<b class="nc">&nbsp;        updateLiveStatus();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private boolean isFriend() {
+<b class="nc">&nbsp;        for (Friend friend : HomeActivity.friendsList) {</b>
+<b class="nc">&nbsp;            if (friend.getID() == HomeActivity.otherUserID) {</b>
+<b class="nc">&nbsp;                return true;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return false;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void sendFriendRequest() {
+<b class="nc">&nbsp;        String requestURL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/&quot;+</b>
+&nbsp;                HomeActivity.userID + &quot;/&quot; + HomeActivity.otherUserID;
+<b class="nc">&nbsp;        JsonRequester.postReq(null, requestURL, getApplicationContext());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void removeFriend() {
+<b class="nc">&nbsp;        String removeFriendURL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/remove/&quot; +</b>
+&nbsp;                HomeActivity.userID + &quot;/&quot; + HomeActivity.otherUserID;
+<b class="nc">&nbsp;        JsonRequester.deleteReq(null, removeFriendURL, getApplicationContext());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void checkSentRequests() {
+<b class="nc">&nbsp;        HomeActivity.requestsSent.forEach(req -&gt; {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                int reqID = req.getInt(&quot;id&quot;);</b>
+<b class="nc">&nbsp;                int recipientID = req.getJSONObject(&quot;recipient&quot;).getInt(&quot;id&quot;);</b>
+<b class="nc">&nbsp;                if (recipientID == HomeActivity.otherUserID) {</b>
+<b class="nc">&nbsp;                    requestedFriendButton.setTag(reqID);</b>
+<b class="nc">&nbsp;                    statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                        button.setVisibility(View.GONE);</b>
+&nbsp;                    });
+<b class="nc">&nbsp;                    requestedFriendButton.setVisibility(View.VISIBLE);</b>
+&nbsp;                }
+<b class="nc">&nbsp;            } catch (JSONException e) { Log.e(&quot;ERROR LOOPING SENT REQUESTS&quot; ,&quot;&quot;); }</b>
+&nbsp;        });
+<b class="nc">&nbsp;        Log.i(&quot;sent Reqs&quot;, HomeActivity.requestsSent.toString());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void checkPendingRequests() {
+<b class="nc">&nbsp;        HomeActivity.requestsPending.forEach(req -&gt; {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                int reqID = req.getInt(&quot;id&quot;);</b>
+<b class="nc">&nbsp;                int senderID = req.getJSONObject(&quot;sender&quot;).getInt(&quot;id&quot;);</b>
+<b class="nc">&nbsp;                if (senderID == HomeActivity.otherUserID) {</b>
+<b class="nc">&nbsp;                    statusButtonsList.forEach(button -&gt; {</b>
+<b class="nc">&nbsp;                        button.setVisibility(View.GONE);</b>
+&nbsp;                    });
+<b class="nc">&nbsp;                    acceptButton.setTag(reqID);</b>
+<b class="nc">&nbsp;                    acceptButton.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;                    denyButton.setTag(reqID);</b>
+<b class="nc">&nbsp;                    denyButton.setVisibility(View.VISIBLE);</b>
+&nbsp;                }
+<b class="nc">&nbsp;            } catch (JSONException e) { Log.e(&quot;ERROR LOOPING&quot;, e.toString()); }</b>
+<b class="nc">&nbsp;            Log.i(&quot;PENDING_REQ_ID&quot;, String.valueOf(req));</b>
+&nbsp;        });
+<b class="nc">&nbsp;        Log.i(&quot;pending Reqs&quot;, HomeActivity.requestsPending.toString());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void denyFromOtherUser(int requestID) {
+<b class="nc">&nbsp;        String removeFriendURL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/friends/reject/&quot; + requestID;</b>
+<b class="nc">&nbsp;        JsonRequester.postReq(null, removeFriendURL, getApplicationContext());</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void updateLiveStatus() {
+<b class="nc">&nbsp;        JsonObjectRequest jsonArrReq = new JsonObjectRequest(</b>
+&nbsp;                Request.Method.GET,
+&nbsp;                &quot;http://coms-3090-034.class.las.iastate.edu:8080/chat/&quot; + HomeActivity.otherUserID,
+&nbsp;                null,
+&nbsp;                response -&gt; {
+&nbsp;                    try {
+<b class="nc">&nbsp;                        String status = response.getString(&quot;status&quot;);</b>
+<b class="nc">&nbsp;                        if (status.equals(&quot;Vacant&quot;)) {</b>
+<b class="nc">&nbsp;                            isNotLiveStatus.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;                            isLiveStatus.setVisibility(View.GONE);</b>
+&nbsp;                        } else {
+<b class="nc">&nbsp;                            isLiveStatus.setVisibility(View.VISIBLE);</b>
+<b class="nc">&nbsp;                            isNotLiveStatus.setVisibility(View.GONE);</b>
+&nbsp;                        }
+<b class="nc">&nbsp;                    } catch (JSONException e) { Log.e(&quot;ERROR&quot;, &quot;&quot;); }</b>
+&nbsp;                },
+<b class="nc">&nbsp;                error -&gt; { Log.e(&quot;ERROR UPDATING OTHER USER&quot;, error.toString()); }</b>
+&nbsp;        );
+<b class="nc">&nbsp;        VolleySingleton.getInstance(this).addToRequestQueue(jsonArrReq);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void loadProfilePic(int userId, ImageView profileImageView) {
+<b class="nc">&nbsp;        String imageUrl = HomeActivity.URL;</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageRequest imageRequest = new ImageRequest(</b>
+&nbsp;                imageUrl,
+<b class="nc">&nbsp;                new Response.Listener&lt;Bitmap&gt;() {</b>
+&nbsp;                    @Override
+&nbsp;                    public void onResponse(Bitmap response) {
+<b class="nc">&nbsp;                        profileImageView.setImageBitmap(response);</b>
+&nbsp;                    }
+&nbsp;                },
+&nbsp;                0, 0,
+&nbsp;                ImageView.ScaleType.CENTER_CROP,
+&nbsp;                Bitmap.Config.RGB_565,
+<b class="nc">&nbsp;                new Response.ErrorListener() {</b>
+&nbsp;                    @Override
+&nbsp;                    public void onErrorResponse(VolleyError error) {
+<b class="nc">&nbsp;                        Log.e(&quot;ProfileFragment&quot;, &quot;Failed to load profile pic: &quot; + error.toString());</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;        );
+&nbsp;
+<b class="nc">&nbsp;        VolleySingleton.getInstance(this).addToRequestQueue(imageRequest);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    private void loadProfileBanner(int userId, ImageView bannerImageView) {
+<b class="nc">&nbsp;        String imageUrl = HomeActivity.URL;</b>
+&nbsp;
+<b class="nc">&nbsp;        ImageRequest imageRequest = new ImageRequest(</b>
+&nbsp;                imageUrl,
+<b class="nc">&nbsp;                new Response.Listener&lt;Bitmap&gt;() {</b>
+&nbsp;                    @Override
+&nbsp;                    public void onResponse(Bitmap response) {
+<b class="nc">&nbsp;                        bannerImageView.setImageBitmap(response);</b>
+&nbsp;                    }
+&nbsp;                },
+&nbsp;                0, 0,
+&nbsp;                ImageView.ScaleType.CENTER_CROP,
+&nbsp;                Bitmap.Config.RGB_565,
+<b class="nc">&nbsp;                new Response.ErrorListener() {</b>
+&nbsp;                    @Override
+&nbsp;                    public void onErrorResponse(VolleyError error) {
+<b class="nc">&nbsp;                        Log.e(&quot;ProfileFragment&quot;, &quot;Failed to load banner: &quot; + error.toString());</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;        );
+&nbsp;
+<b class="nc">&nbsp;        VolleySingleton.getInstance(this).addToRequestQueue(imageRequest);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketOpen(ServerHandshake handshakedata) {}</b>
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketMessage(String message) {}</b>
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketClose(int code, String reason, boolean remote) {}</b>
+&nbsp;
+&nbsp;    @Override
+<b class="nc">&nbsp;    public void onWebSocketError(Exception ex) {}</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

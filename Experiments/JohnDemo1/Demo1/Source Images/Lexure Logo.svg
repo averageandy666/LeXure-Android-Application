@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 535.14 333.32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2 {
+        font-family: ErasITC-Bold, 'Eras Bold ITC';
+        font-weight: 700;
+        stroke: #231f20;
+        stroke-width: 2px;
+      }
+
+      .cls-3 {
+        font-size: 72px;
+      }
+
+      .cls-4 {
+        font-family: MyriadPro-Regular, 'Myriad Pro';
+      }
+
+      .cls-4, .cls-5 {
+        fill: #231f20;
+      }
+
+      .cls-2 {
+        fill: #00aeef;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-5 {
+        font-family: LucidaBright, 'Lucida Bright';
+      }
+    </style>
+  </defs>
+  <text/>
+  <text class="cls-3" transform="translate(77.03 255.05)"><tspan class="cls-4" x="0" y="0" xml:space="preserve">    </tspan><tspan class="cls-5" x="61.05" y="0"> </tspan><tspan class="cls-1" x="82.96" y="0">Le</tspan><tspan class="cls-2" x="167.75" y="0">x</tspan><tspan class="cls-1" x="213.49" y="0">ure</tspan></text>
+</svg>

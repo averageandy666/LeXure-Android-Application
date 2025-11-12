@@ -1,0 +1,175 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Post</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: Post (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Post</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/11)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;/**
+&nbsp; * File: Post.java
+&nbsp; * Author: John Brittain &amp; Cade Collison
+&nbsp; * Date: March 3, 2025
+&nbsp; * Class which represents a Post object
+&nbsp; */
+&nbsp;public class Post {
+&nbsp;
+&nbsp;    private String author;
+&nbsp;    private String email;
+&nbsp;    private String timestamp;
+&nbsp;    private String content;
+&nbsp;    private int id;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor to initialize a Post object with the provided details.
+&nbsp;     *
+&nbsp;     * @param author The username of the post author
+&nbsp;     * @param timestamp The timestamp when the post was created
+&nbsp;     * @param content The content of the post
+&nbsp;     * @param id The unique ID of the post
+&nbsp;     */
+<b class="nc">&nbsp;    public Post(String author, String email, String timestamp, String content, int id) {</b>
+<b class="nc">&nbsp;        this.author = author;</b>
+<b class="nc">&nbsp;        this.email = email;</b>
+<b class="nc">&nbsp;        this.timestamp = timestamp;</b>
+<b class="nc">&nbsp;        this.content = content;</b>
+<b class="nc">&nbsp;        this.id = id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the username of the post author.
+&nbsp;     *
+&nbsp;     * @return The username of the post author
+&nbsp;     */
+&nbsp;    public String getAuthor() {
+<b class="nc">&nbsp;        return author;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the timestamp when the post was created.
+&nbsp;     *
+&nbsp;     * @return The timestamp of the post
+&nbsp;     */
+&nbsp;    public String getTimestamp() {
+<b class="nc">&nbsp;        return timestamp;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the content of the post.
+&nbsp;     *
+&nbsp;     * @return The content of the post
+&nbsp;     */
+&nbsp;    public String getContent() {
+<b class="nc">&nbsp;        return content;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Gets the unique ID of the post.
+&nbsp;     *
+&nbsp;     * @return The ID of the post
+&nbsp;     */
+&nbsp;    public int getPostID() {
+<b class="nc">&nbsp;        return id;</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public String getEmail() { return email; }</b>
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

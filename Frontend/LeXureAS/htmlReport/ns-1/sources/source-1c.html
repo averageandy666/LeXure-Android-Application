@@ -1,0 +1,481 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PostEditAdapter</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: PostEditAdapter (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PostEditAdapter</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/38)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PostEditAdapter$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">PostEditAdapter$1$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">PostEditAdapter$1$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">PostEditAdapter$1$3</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">PostEditAdapter$PostViewHolder</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/61)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;/**
+&nbsp; * File: PostAdapterEdit.java
+&nbsp; * Author: John Brittain &amp; Cade Collison
+&nbsp; * Date: March 3, 2025
+&nbsp; *
+&nbsp; * Adapter for displaying a user&#39;s personal list of posts in a RecyclerView.
+&nbsp; * This adapter binds post data to the views for each post item in the list.
+&nbsp; */
+&nbsp;
+&nbsp;import android.content.Context;
+&nbsp;import android.content.DialogInterface;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.view.ViewGroup;
+&nbsp;import androidx.annotation.NonNull;
+&nbsp;import androidx.appcompat.app.AlertDialog;
+&nbsp;import androidx.appcompat.widget.PopupMenu;
+&nbsp;import androidx.recyclerview.widget.RecyclerView;
+&nbsp;
+&nbsp;import android.widget.EditText;
+&nbsp;import android.widget.ImageButton;
+&nbsp;import android.widget.TextView;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import com.android.volley.AuthFailureError;
+&nbsp;import com.android.volley.Request;
+&nbsp;import com.android.volley.Response;
+&nbsp;import com.android.volley.VolleyError;
+&nbsp;import com.android.volley.toolbox.JsonObjectRequest;
+&nbsp;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;
+&nbsp;public class PostEditAdapter extends RecyclerView.Adapter&lt;PostEditAdapter.PostViewHolder&gt; {
+&nbsp;
+&nbsp;    private List&lt;Post&gt; postList; // List to hold data for posts
+&nbsp;    //private Context context; // Context for accessing resources
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor to initialize the PostAdapter with the list of posts.
+&nbsp;     *
+&nbsp;     * @param postList List of posts to be displayed in the RecyclerView
+&nbsp;     */
+<b class="nc">&nbsp;    public PostEditAdapter(List&lt;Post&gt; postList) {</b>
+<b class="nc">&nbsp;        this.postList = postList;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Creates a new ViewHolder for a post item.
+&nbsp;     * This method inflates the post_item layout and returns the ViewHolder.
+&nbsp;     *
+&nbsp;     * @param parent   The parent ViewGroup that the new view will be added to
+&nbsp;     * @param viewType The type of view to create
+&nbsp;     * @return A new ViewHolder that holds the post item layout
+&nbsp;     */
+&nbsp;    @NonNull
+&nbsp;    @Override
+&nbsp;    public PostViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+&nbsp;        // Inflate the post_item layout
+<b class="nc">&nbsp;        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.post_item_edit, parent, false);</b>
+<b class="nc">&nbsp;        return new PostViewHolder(view);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Binds the data from the post at the given position to the views inside the ViewHolder.
+&nbsp;     *
+&nbsp;     * @param holder   The ViewHolder that holds the views for the current post item
+&nbsp;     * @param position The position of the post in the list
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    public void onBindViewHolder(@NonNull PostViewHolder holder, int position) {
+&nbsp;        // Get the post at the given position
+<b class="nc">&nbsp;        Post post = postList.get(position);</b>
+&nbsp;
+&nbsp;        // Set the data for username, timestamp, and content
+<b class="nc">&nbsp;        holder.username.setText(post.getAuthor());</b>
+<b class="nc">&nbsp;        holder.timestamp.setText(post.getTimestamp());</b>
+<b class="nc">&nbsp;        holder.content.setText(post.getContent());</b>
+&nbsp;
+&nbsp;        // Set click listener for the edit button
+<b class="nc">&nbsp;        holder.editButton.setOnClickListener(v -&gt; {</b>
+<b class="nc">&nbsp;            showEditPostPopupMenu(v, post);</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Returns the number of items in the post list.
+&nbsp;     *
+&nbsp;     * @return The number of posts in the list
+&nbsp;     */
+&nbsp;    @Override
+&nbsp;    public int getItemCount() {
+<b class="nc">&nbsp;        return postList.size(); // Return size of post list</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * ViewHolder class to hold the views for each post item in the RecyclerView.
+&nbsp;     * This class is responsible for binding the data to the views inside each post item.
+&nbsp;     */
+&nbsp;    public static class PostViewHolder extends RecyclerView.ViewHolder {
+&nbsp;
+&nbsp;        // Declare views for username, timestamp, and content
+&nbsp;        TextView username, timestamp, content;
+&nbsp;        ImageButton editButton;
+&nbsp;
+&nbsp;        /**
+&nbsp;         * Constructor for the PostViewHolder.
+&nbsp;         * Initializes the views inside the post item layout.
+&nbsp;         *
+&nbsp;         * @param itemView The root view of the post item layout
+&nbsp;         */
+&nbsp;        public PostViewHolder(View itemView) {
+<b class="nc">&nbsp;            super(itemView);</b>
+&nbsp;            // Initialize views
+<b class="nc">&nbsp;            username = itemView.findViewById(R.id.post_username);</b>
+<b class="nc">&nbsp;            timestamp = itemView.findViewById(R.id.post_timestamp);</b>
+<b class="nc">&nbsp;            content = itemView.findViewById(R.id.post_content);</b>
+<b class="nc">&nbsp;            editButton = itemView.findViewById(R.id.post_edit_button);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Displays a PopupMenu with options to edit or delete a post.
+&nbsp;     *
+&nbsp;     * @param view The view that was clicked to show the PopupMenu
+&nbsp;     * @param post The post that the user wants to edit or delete
+&nbsp;     */
+&nbsp;    private void showEditPostPopupMenu(View view, Post post) {
+<b class="nc">&nbsp;        Context context = view.getContext();</b>
+&nbsp;
+<b class="nc">&nbsp;        PopupMenu popupMenu = new PopupMenu(context, view);</b>
+<b class="nc">&nbsp;        popupMenu.getMenuInflater().inflate(R.menu.post_edit_menu, popupMenu.getMenu());</b>
+&nbsp;
+<b class="nc">&nbsp;        popupMenu.setOnMenuItemClickListener(item -&gt; {</b>
+<b class="nc">&nbsp;            if (item.getItemId() == R.id.edit_post) {</b>
+<b class="nc">&nbsp;                editPost(post, context);  // Call method to edit the post</b>
+<b class="nc">&nbsp;                return true;</b>
+<b class="nc">&nbsp;            } else if (item.getItemId() == R.id.delete_post) {</b>
+<b class="nc">&nbsp;                deletePost(post, context);  // Call method to delete the post</b>
+<b class="nc">&nbsp;                return true;</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        popupMenu.show();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Deletes the specified post from the list and sends a DELETE request to the server.
+&nbsp;     *
+&nbsp;     * @param post    The post to be deleted
+&nbsp;     * @param context The context in which the request is being made
+&nbsp;     */
+&nbsp;    private void deletePost(Post post, Context context) {
+<b class="nc">&nbsp;        String DELETEPOSTURL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/posts/&quot; + post.getPostID();</b>
+<b class="nc">&nbsp;        Log.i(&quot;PostAdapter&quot;, &quot;Deleting post with ID: &quot; + post.getPostID());</b>
+&nbsp;
+<b class="nc">&nbsp;        JsonRequester.deleteReq(new JSONObject(), DELETEPOSTURL, context);</b>
+<b class="nc">&nbsp;        postList.remove(post);</b>
+<b class="nc">&nbsp;        notifyDataSetChanged();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Displays a dialog to edit the content of the specified post.
+&nbsp;     * If the content is updated, a PUT request is sent to the server to update the post.
+&nbsp;     *
+&nbsp;     * @param post    The post to be edited
+&nbsp;     * @param context The context in which the dialog is displayed
+&nbsp;     */
+&nbsp;    private void editPost(Post post, Context context) {
+<b class="nc">&nbsp;        String EDITPOSTURL = &quot;http://coms-3090-034.class.las.iastate.edu:8080/posts/&quot; + post.getPostID();</b>
+<b class="nc">&nbsp;        Log.i(&quot;PostAdapter&quot;, &quot;Editing post with ID: &quot; + post.getPostID());</b>
+&nbsp;
+<b class="nc">&nbsp;        AlertDialog.Builder builder = new AlertDialog.Builder(context);</b>
+&nbsp;
+&nbsp;        // Set the title of the dialog
+<b class="nc">&nbsp;        builder.setTitle(&quot;Edit Post&quot;);</b>
+&nbsp;
+&nbsp;        // Create an EditText to allow the user to edit the content
+<b class="nc">&nbsp;        final EditText editText = new EditText(context);</b>
+<b class="nc">&nbsp;        editText.setText(post.getContent()); // Set the current post content as default text</b>
+<b class="nc">&nbsp;        builder.setView(editText);</b>
+&nbsp;
+&nbsp;        // Set the positive button to save changes
+<b class="nc">&nbsp;        builder.setPositiveButton(&quot;Save&quot;, new DialogInterface.OnClickListener() {</b>
+&nbsp;            @Override
+&nbsp;            public void onClick(DialogInterface dialog, int which) {
+&nbsp;                // Get the new content from the EditText
+<b class="nc">&nbsp;                String updatedContent = editText.getText().toString().trim();</b>
+&nbsp;
+<b class="nc">&nbsp;                if (!updatedContent.isEmpty()) {</b>
+<b class="nc">&nbsp;                    JSONObject updatedPost = new JSONObject();</b>
+&nbsp;                    try{
+<b class="nc">&nbsp;                        updatedPost.put(&quot;message&quot;, updatedContent);</b>
+&nbsp;
+<b class="nc">&nbsp;                        JsonObjectRequest putReq = new JsonObjectRequest(</b>
+&nbsp;                                Request.Method.PUT,
+&nbsp;                                EDITPOSTURL,updatedPost,
+<b class="nc">&nbsp;                                new Response.Listener&lt;JSONObject&gt;() {</b>
+&nbsp;                                    @Override
+&nbsp;                                    public void onResponse(JSONObject response) {
+<b class="nc">&nbsp;                                        Log.i(&quot;editUser&quot;, &quot;User updated successfully: &quot; + response.toString());</b>
+&nbsp;                                    }
+&nbsp;                                },
+<b class="nc">&nbsp;                                new Response.ErrorListener() {</b>
+&nbsp;                                    @Override
+&nbsp;                                    public void onErrorResponse(VolleyError error) {
+<b class="nc">&nbsp;                                        Log.e(&quot;volley error&quot;, error.toString());</b>
+&nbsp;                                    }
+&nbsp;                                }
+<b class="nc">&nbsp;                        ) {</b>
+&nbsp;                            @Override
+&nbsp;                            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<b class="nc">&nbsp;                                Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</b>
+<b class="nc">&nbsp;                                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</b>
+<b class="nc">&nbsp;                                return headers;</b>
+&nbsp;                            }
+&nbsp;                        };
+&nbsp;
+&nbsp;                        // Add the request to the queue
+<b class="nc">&nbsp;                        VolleySingleton.getInstance(context).addToRequestQueue(putReq);</b>
+<b class="nc">&nbsp;                    } catch (Exception e) {</b>
+<b class="nc">&nbsp;                        e.printStackTrace();</b>
+&nbsp;                    }
+&nbsp;                } else {
+<b class="nc">&nbsp;                    Toast.makeText(context, &quot;Post content cannot be empty!&quot;, Toast.LENGTH_SHORT).show();</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+&nbsp;        // Set the negative button to cancel the edit
+<b class="nc">&nbsp;        builder.setNegativeButton(&quot;Cancel&quot;, null);</b>
+&nbsp;
+&nbsp;        //Show the dialog
+<b class="nc">&nbsp;        builder.show();</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;}
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

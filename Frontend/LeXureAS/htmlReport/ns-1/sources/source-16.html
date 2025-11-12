@@ -1,0 +1,326 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > NotificationsWebSocketService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.lexurefrontend</a>
+</div>
+
+<h1>Coverage Summary for Class: NotificationsWebSocketService (com.example.lexurefrontend)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">NotificationsWebSocketService</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/39)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">NotificationsWebSocketService$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/19)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/58)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.lexurefrontend;
+&nbsp;
+&nbsp;import android.app.Notification;
+&nbsp;import android.app.NotificationChannel;
+&nbsp;import android.app.NotificationManager;
+&nbsp;import android.app.Service;
+&nbsp;import android.content.Intent;
+&nbsp;import android.os.Build;
+&nbsp;import android.os.Handler;
+&nbsp;import android.os.IBinder;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.Gravity;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.widget.TextView;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import androidx.annotation.Nullable;
+&nbsp;import androidx.core.app.NotificationCompat;
+&nbsp;
+&nbsp;import org.java_websocket.client.WebSocketClient;
+&nbsp;import org.java_websocket.handshake.ServerHandshake;
+&nbsp;import org.json.JSONException;
+&nbsp;import org.json.JSONObject;
+&nbsp;
+&nbsp;import java.net.URI;
+&nbsp;import java.net.URISyntaxException;
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;public class NotificationsWebSocketService extends Service {</b>
+&nbsp;
+&nbsp;    private WebSocketClient webSocketClient;
+&nbsp;    private static final String CHANNEL_ID = &quot;WebSocketChannel&quot;;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onCreate() {
+<b class="nc">&nbsp;        super.onCreate();</b>
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;onCreate called&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        createNotificationChannel();</b>
+<b class="nc">&nbsp;        startForeground(1, getNotification());</b>
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;Foreground service started&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int onStartCommand(Intent intent, int flags, int startId) {
+<b class="nc">&nbsp;        if (intent != null &amp;&amp; intent.hasExtra(&quot;Firstname&quot;) &amp;&amp; intent.hasExtra(&quot;Lastname&quot;)) {</b>
+<b class="nc">&nbsp;            String Firstname = intent.getStringExtra(&quot;Firstname&quot;);</b>
+<b class="nc">&nbsp;            String Lastname = intent.getStringExtra(&quot;Lastname&quot;);</b>
+<b class="nc">&nbsp;            if (Firstname != null &amp;&amp; Lastname != null) {</b>
+<b class="nc">&nbsp;                startWebSocket(Firstname, Lastname);</b>
+<b class="nc">&nbsp;                Log.d(&quot;WebSocketService&quot;, &quot;WebSocket started with: &quot; + Firstname + Lastname);</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                Log.e(&quot;WebSocketService&quot;, &quot;userID is missing or invalid&quot;);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        } else {
+<b class="nc">&nbsp;            Log.e(&quot;WebSocketService&quot;, &quot;Intent missing name extras&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return START_STICKY;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    private void startWebSocket(String Firstname, String Lastname) {
+&nbsp;        // Construct the WebSocket URL with encoded first and last names
+<b class="nc">&nbsp;        String socketUrl = &quot;ws://coms-3090-034.class.las.iastate.edu:8080/notifications/&quot; + Firstname + &quot;%20&quot; + Lastname;</b>
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;Connecting to WebSocket at: &quot; + socketUrl);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;Connecting to WebSocket at: &quot; + socketUrl);</b>
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            URI uri = new URI(socketUrl);</b>
+<b class="nc">&nbsp;            webSocketClient = new WebSocketClient(uri) {</b>
+&nbsp;                @Override
+&nbsp;                public void onOpen(ServerHandshake handshakedata) {
+<b class="nc">&nbsp;                    Log.d(&quot;WebSocketService&quot;, &quot;Connected to WebSocket&quot;);</b>
+&nbsp;
+&nbsp;                    /*JSONObject connectMessage = new JSONObject();
+&nbsp;                    try {
+&nbsp;                        connectMessage.put(&quot;type&quot;, &quot;connect&quot;);
+&nbsp;                        connectMessage.put(&quot;message&quot;, &quot;Client connected successfully&quot;);
+&nbsp;                        webSocketClient.send(connectMessage.toString());
+&nbsp;                        Log.d(&quot;WebSocketService&quot;, &quot;Sent connection confirmation message to server&quot;);
+&nbsp;                    } catch (JSONException e) {
+&nbsp;                        Log.e(&quot;WebSocketService&quot;, &quot;Failed to build connection message JSON&quot;, e);
+&nbsp;                    }
+&nbsp;
+&nbsp;                     */
+&nbsp;
+&nbsp;                }
+&nbsp;
+&nbsp;                @Override
+&nbsp;                public void onMessage(String message) {
+<b class="nc">&nbsp;                    Log.d(&quot;WebSocketService&quot;, &quot;Message received: &quot; + message);</b>
+&nbsp;
+<b class="nc">&nbsp;                    new Handler(getApplicationContext().getMainLooper()).post(() -&gt; {</b>
+&nbsp;                        try {
+<b class="nc">&nbsp;                            JSONObject jsonObject = new JSONObject(message);</b>
+<b class="nc">&nbsp;                            String notificationMessage = jsonObject.getString(&quot;message&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                            LayoutInflater inflater = LayoutInflater.from(getApplicationContext());</b>
+<b class="nc">&nbsp;                            View layout = inflater.inflate(R.layout.notification_toast, null);</b>
+<b class="nc">&nbsp;                            TextView text = layout.findViewById(R.id.custom_toast_text);</b>
+<b class="nc">&nbsp;                            text.setText(&quot;📬 &quot; + notificationMessage);</b>
+&nbsp;
+<b class="nc">&nbsp;                            Toast toast = new Toast(getApplicationContext());</b>
+<b class="nc">&nbsp;                            toast.setDuration(Toast.LENGTH_SHORT);</b>
+<b class="nc">&nbsp;                            toast.setView(layout);</b>
+<b class="nc">&nbsp;                            toast.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 100);</b>
+<b class="nc">&nbsp;                            toast.show();</b>
+&nbsp;
+<b class="nc">&nbsp;                        } catch (JSONException e) {</b>
+<b class="nc">&nbsp;                            Log.e(&quot;WebSocketService&quot;, &quot;Error parsing notification JSON&quot;, e);</b>
+&nbsp;                        }
+&nbsp;                    });
+&nbsp;
+&nbsp;                }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;                @Override
+&nbsp;                public void onClose(int code, String reason, boolean remote) {
+<b class="nc">&nbsp;                    Log.d(&quot;WebSocketService&quot;, &quot;WebSocket closed: &quot; + reason);</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                @Override
+&nbsp;                public void onError(Exception ex) {
+<b class="nc">&nbsp;                    Log.e(&quot;WebSocketService&quot;, &quot;WebSocket error&quot;, ex);</b>
+&nbsp;                }
+&nbsp;            };
+<b class="nc">&nbsp;            webSocketClient.connect();</b>
+<b class="nc">&nbsp;        } catch (URISyntaxException e) {</b>
+<b class="nc">&nbsp;            Log.e(&quot;WebSocketService&quot;, &quot;Invalid WebSocket URI&quot;, e);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private Notification getNotification() {
+<b class="nc">&nbsp;        return new NotificationCompat.Builder(this, CHANNEL_ID)</b>
+<b class="nc">&nbsp;                .setContentTitle(&quot;Lexure WebSocket&quot;)</b>
+<b class="nc">&nbsp;                .setContentText(&quot;Listening for notifications...&quot;)</b>
+<b class="nc">&nbsp;                .setSmallIcon(R.drawable.is_live_light)</b>
+<b class="nc">&nbsp;                .build();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void createNotificationChannel() {
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;Creating notification channel&quot;);</b>
+<b class="nc">&nbsp;        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {</b>
+<b class="nc">&nbsp;            NotificationChannel serviceChannel = new NotificationChannel(</b>
+&nbsp;                    CHANNEL_ID,
+&nbsp;                    &quot;WebSocket Background Service&quot;,
+&nbsp;                    NotificationManager.IMPORTANCE_LOW
+&nbsp;            );
+<b class="nc">&nbsp;            NotificationManager manager = getSystemService(NotificationManager.class);</b>
+<b class="nc">&nbsp;            if (manager != null)</b>
+<b class="nc">&nbsp;                manager.createNotificationChannel(serviceChannel);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        Log.d(&quot;WebSocketService&quot;, &quot;Notification channel created&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onDestroy() {
+<b class="nc">&nbsp;        super.onDestroy();</b>
+<b class="nc">&nbsp;        if (webSocketClient != null) {</b>
+<b class="nc">&nbsp;            webSocketClient.close();</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Nullable
+&nbsp;    @Override
+&nbsp;    public IBinder onBind(Intent intent) {
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-04-16 13:25</div>
+</div>
+</body>
+</html>

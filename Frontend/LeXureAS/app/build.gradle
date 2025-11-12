@@ -1,0 +1,59 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.lexurefrontend'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.example.lexurefrontend"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        vectorDrawables.useSupportLibrary = true
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        debug {
+            testCoverageEnabled true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        exclude 'AndroidManifest.xml'
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.volley
+    implementation libs.swiperefreshlayout
+    implementation libs.java.websocket
+    implementation libs.recyclerview
+    implementation libs.okhttp
+    testImplementation libs.junit
+    androidTestImplementation libs.rules
+    androidTestImplementation libs.runner
+    androidTestImplementation libs.junit.v115
+    androidTestImplementation libs.espresso.core.v351
+    androidTestImplementation libs.espresso.contrib
+    androidTestImplementation libs.espresso.intents
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    implementation libs.lombok
+    annotationProcessor libs.lombok
+    implementation libs.recyclerview.v131
+}
