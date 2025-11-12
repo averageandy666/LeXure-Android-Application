@@ -1,2 +1,0 @@
-Testing text file upload to GIT inclass excercise. 
-
